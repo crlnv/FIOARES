@@ -1,0 +1,192 @@
+dir <- "."
+dir.create(file.path(dir, "img"), recursive = TRUE)
+w <- function(nome, txt) writeLines(txt, file.path(dir, nome))
+
+w("_quarto.yml", r"---(
+project:
+  type: website
+
+website:
+  title: "Ar da Amazônia"
+  navbar:
+    background: primary
+    left:
+      - {href: index.qmd, text: Início}
+      - {href: projeto.qmd, text: O Projeto}
+      - {href: estacoes.qmd, text: Estações}
+      - {href: dados.qmd, text: Dados em tempo real}
+      - {href: equipe.qmd, text: Equipe}
+      - {href: galeria.qmd, text: Galeria}
+  page-footer:
+    left: "© 2026 Nome da Instituição"
+    right: "contato@email.br"
+
+format:
+  html:
+    theme: [flatly, styles.scss]
+    toc: true
+    lang: pt
+---)")
+
+w("styles.scss", r"---(
+/*-- scss:defaults --*/
+$primary: #1b5e3f;
+$secondary: #5b8c5a;
+$font-family-sans-serif: "Inter", "Helvetica Neue", sans-serif;
+$headings-font-weight: 600;
+
+/*-- scss:rules --*/
+.hero {
+  background: linear-gradient(135deg, #1b5e3f 0%, #2e8b57 100%);
+  color: white;
+  padding: 4rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.hero h1 { color: white; font-size: 2.6rem; }
+.hero p  { font-size: 1.2rem; opacity: .95; }
+.card-equipe { text-align: center; margin-bottom: 1.5rem; }
+.card-equipe img { border-radius: 50%; width: 180px; height: 180px; object-fit: cover; }
+)---")
+
+w("index.qmd", r"---(
+---
+title: ""
+page-layout: full
+---
+
+::: {.hero}
+# Monitoramento da Qualidade do Ar na Amazônia
+Cinco estações, dados abertos e atualizados continuamente.
+:::
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+### O projeto
+Entenda por que e como monitoramos o ar. [Saiba mais →](projeto.qmd)
+:::
+::: {.g-col-12 .g-col-md-4}
+### Dados em tempo real
+Acompanhe as concentrações medidas agora. [Ver dados →](dados.qmd)
+:::
+::: {.g-col-12 .g-col-md-4}
+### Quem somos
+Conheça a equipe responsável. [Ver equipe →](equipe.qmd)
+:::
+:::
+)---")
+
+w("projeto.qmd", r"---(
+---
+title: "O Projeto"
+---
+
+## Contexto
+Por que monitorar o ar na Amazônia: queimadas, impactos na saúde, escassez de dados.
+
+## Objetivos
+Objetivo geral e objetivos específicos.
+
+## Como funciona
+Tipo de sensores, poluentes medidos (PM2.5, PM10, etc.), frequência de coleta e fluxo dos dados até o site.
+
+## Parceiros e financiamento
+Logos e links das instituições.
+)---")
+
+w("estacoes.qmd", r"---(
+---
+title: "Estações de Monitoramento"
+---
+
+```{r}
+#| echo: false
+#| warning: false
+library(leaflet)
+estacoes <- data.frame(
+  nome = paste("Estação", 1:5),          # substitua pelos nomes reais
+  lat  = c(-3.1, -2.5, -9.9, -3.4, -1.4), # substitua pelas coordenadas reais
+  lng  = c(-60.0, -54.7, -67.8, -65.0, -48.5)
+)
+leaflet(estacoes) |>
+  addProviderTiles("CartoDB.Positron") |>
+  addCircleMarkers(~lng, ~lat, popup = ~nome, radius = 9,
+                   color = "#1b5e3f", fillOpacity = .8)
+```
+)---")
+
+w("dados.qmd", r"---(
+---
+title: "Dados em tempo real"
+---
+
+```{ojs}
+//| echo: false
+// Troque pela URL do seu CSV/API (precisa permitir acesso externo, CORS)
+dados = d3.csv("https://SEU-ENDERECO/dados_atuais.csv", d3.autoType)
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  x: {label: "Data/hora"},
+  y: {label: "PM2.5 (µg/m³)", grid: true},
+  color: {legend: true},
+  marks: [Plot.line(dados, {x: "datahora", y: "pm25", stroke: "estacao"})]
+})
+```
+
+```{ojs}
+//| echo: false
+Inputs.table(dados)
+```
+)---")
+
+w("equipe.qmd", r"---(
+---
+title: "Equipe"
+---
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .card-equipe}
+![](img/pessoa1.jpg)
+
+**Nome Sobrenome**  
+Coordenação · Instituição  
+[Lattes](https://lattes.cnpq.br/)
+:::
+
+::: {.g-col-12 .g-col-md-4 .card-equipe}
+![](img/pessoa2.jpg)
+
+**Nome Sobrenome**  
+Ciência de Dados · Instituição
+:::
+
+::: {.g-col-12 .g-col-md-4 .card-equipe}
+![](img/pessoa3.jpg)
+
+**Nome Sobrenome**  
+Trabalho de campo · Instituição
+:::
+
+:::
+)---")
+
+w("galeria.qmd", r"---(
+---
+title: "Galeria"
+---
+
+::: {layout-ncol=3}
+![Instalação da estação 1](img/foto1.jpg){.lightbox group="campo"}
+
+![Equipe em campo](img/foto2.jpg){.lightbox group="campo"}
+
+![Sensor instalado](img/foto3.jpg){.lightbox group="campo"}
+:::
+)---")
+
+quarto::quarto_preview(dir)

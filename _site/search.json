@@ -1,0 +1,121 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Galeria",
+    "section": "",
+    "text": "dir &lt;- “.” dir.create(file.path(dir, “img”), recursive = TRUE) w &lt;- function(nome, txt) writeLines(txt, file.path(dir, nome))\nw(“_quarto.yml”, r”—( project: type: website\nwebsite: title: “Ar da Amazônia” navbar: background: primary left: - {href: index.qmd, text: Início} - {href: projeto.qmd, text: O Projeto} - {href: estacoes.qmd, text: Estações} - {href: dados.qmd, text: Dados em tempo real} - {href: equipe.qmd, text: Equipe} - {href: galeria.qmd, text: Galeria} page-footer: left: “© 2026 Nome da Instituição” right: “contato@email.br”\nformat: html: theme: [flatly, styles.scss] toc: true lang: pt —)“)\nw(“styles.scss”, r”—( /– scss:defaults –/ $primary: #1b5e3f; $secondary: #5b8c5a; $font-family-sans-serif: “Inter”, “Helvetica Neue”, sans-serif; $headings-font-weight: 600;\n/– scss:rules –/ .hero { background: linear-gradient(135deg, #1b5e3f 0%, #2e8b57 100%); color: white; padding: 4rem 2rem; border-radius: 12px; text-align: center; margin-bottom: 2rem; } .hero h1 { color: white; font-size: 2.6rem; } .hero p { font-size: 1.2rem; opacity: .95; } .card-equipe { text-align: center; margin-bottom: 1.5rem; } .card-equipe img { border-radius: 50%; width: 180px; height: 180px; object-fit: cover; } )—“)\n)—“)"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html#windex.qmd-r",
+    "href": "index.html#windex.qmd-r",
+    "title": "Galeria",
+    "section": "w(“index.qmd”, r”—(",
+    "text": "w(“index.qmd”, r”—(\ntitle: “” page-layout: full —"
+  },
+  {
+    "objectID": "index.html#wprojeto.qmd-r",
+    "href": "index.html#wprojeto.qmd-r",
+    "title": "Galeria",
+    "section": "w(“projeto.qmd”, r”—(",
+    "text": "w(“projeto.qmd”, r”—("
+  },
+  {
+    "objectID": "index.html#title-o-projeto",
+    "href": "index.html#title-o-projeto",
+    "title": "Galeria",
+    "section": "title: “O Projeto”",
+    "text": "title: “O Projeto”"
+  },
+  {
+    "objectID": "index.html#contexto",
+    "href": "index.html#contexto",
+    "title": "Galeria",
+    "section": "Contexto",
+    "text": "Contexto\nPor que monitorar o ar na Amazônia: queimadas, impactos na saúde, escassez de dados."
+  },
+  {
+    "objectID": "index.html#objetivos",
+    "href": "index.html#objetivos",
+    "title": "Galeria",
+    "section": "Objetivos",
+    "text": "Objetivos\nObjetivo geral e objetivos específicos."
+  },
+  {
+    "objectID": "index.html#como-funciona",
+    "href": "index.html#como-funciona",
+    "title": "Galeria",
+    "section": "Como funciona",
+    "text": "Como funciona\nTipo de sensores, poluentes medidos (PM2.5, PM10, etc.), frequência de coleta e fluxo dos dados até o site."
+  },
+  {
+    "objectID": "index.html#parceiros-e-financiamento",
+    "href": "index.html#parceiros-e-financiamento",
+    "title": "Galeria",
+    "section": "Parceiros e financiamento",
+    "text": "Parceiros e financiamento\nLogos e links das instituições. )—“)"
+  },
+  {
+    "objectID": "index.html#westacoes.qmd-r",
+    "href": "index.html#westacoes.qmd-r",
+    "title": "Galeria",
+    "section": "w(“estacoes.qmd”, r”—(",
+    "text": "w(“estacoes.qmd”, r”—("
+  },
+  {
+    "objectID": "index.html#title-estações-de-monitoramento",
+    "href": "index.html#title-estações-de-monitoramento",
+    "title": "Galeria",
+    "section": "title: “Estações de Monitoramento”",
+    "text": "title: “Estações de Monitoramento”\n\n\n\n\n\n\n)—“)"
+  },
+  {
+    "objectID": "index.html#wdados.qmd-r",
+    "href": "index.html#wdados.qmd-r",
+    "title": "Galeria",
+    "section": "w(“dados.qmd”, r”—(",
+    "text": "w(“dados.qmd”, r”—("
+  },
+  {
+    "objectID": "index.html#title-dados-em-tempo-real",
+    "href": "index.html#title-dados-em-tempo-real",
+    "title": "Galeria",
+    "section": "title: “Dados em tempo real”",
+    "text": "title: “Dados em tempo real”\n\n// Troque pela URL do seu CSV/API (precisa permitir acesso externo, CORS)\ndados = d3.csv(\"https://SEU-ENDERECO/dados_atuais.csv\", d3.autoType)\n\n\n\n\n\n\n\nPlot.plot({\n  x: {label: \"Data/hora\"},\n  y: {label: \"PM2.5 (µg/m³)\", grid: true},\n  color: {legend: true},\n  marks: [Plot.line(dados, {x: \"datahora\", y: \"pm25\", stroke: \"estacao\"})]\n})\n\n\n\n\n\n\n\nInputs.table(dados)\n\n\n\n\n\n\n)—“)"
+  },
+  {
+    "objectID": "index.html#wequipe.qmd-r",
+    "href": "index.html#wequipe.qmd-r",
+    "title": "Galeria",
+    "section": "w(“equipe.qmd”, r”—(",
+    "text": "w(“equipe.qmd”, r”—("
+  },
+  {
+    "objectID": "index.html#title-equipe",
+    "href": "index.html#title-equipe",
+    "title": "Galeria",
+    "section": "title: “Equipe”",
+    "text": "title: “Equipe”\n\n\n\nNome Sobrenome\nCoordenação · Instituição\nLattes\n\n\n\nNome Sobrenome\nCiência de Dados · Instituição\n\n\n\nNome Sobrenome\nTrabalho de campo · Instituição\n\n\n)—“)"
+  },
+  {
+    "objectID": "index.html#wgaleria.qmd-r",
+    "href": "index.html#wgaleria.qmd-r",
+    "title": "Galeria",
+    "section": "w(“galeria.qmd”, r”—(",
+    "text": "w(“galeria.qmd”, r”—("
+  },
+  {
+    "objectID": "index.html#title-galeria",
+    "href": "index.html#title-galeria",
+    "title": "Galeria",
+    "section": "title: “Galeria”",
+    "text": "title: “Galeria”\n\n\n\n\n\n\nInstalação da estação 1\n\n\n\n\n\n\n\nEquipe em campo\n\n\n\n\n\n\n\nSensor instalado\n\n\n\n\n\n)—“)\nquarto::quarto_preview(dir)"
+  }
+]
